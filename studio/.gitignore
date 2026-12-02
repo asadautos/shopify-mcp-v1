@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+tests/
+raw/
+references/*.mp4
+renders/
+*.mp4
+*.mov
+*.wav
