@@ -20,7 +20,7 @@ Words marked **(?)** were unclear in the audio. Please confirm them.
 | 1:04–1:07 | Is ki fitting bohat hi accurate aur proper hoti hai. |
 | 1:07–1:14 | Baaki jo is ki infotainment screen hai aur jo is ka instrument cluster hai, is ke oopar glass protector hum logon ne lagaya. |
 | 1:14–1:20 | Ab hum chalte hain driving side ki taraf, aur aap is ki fitting dekhein, kis qadar amazing hai. |
-| 1:20–1:25 | Aap ne visit karna hai Asad Autos ki Model Town ya Asad Autos ki **Nau Shehar (?)** wali branch pe, |
+| 1:20–1:25 | Aap ne visit karna hai Asad Autos ki Model Town ya Asad Autos ki **Nawanshehr** wali branch pe, |
 | 1:25–1:32 | ya asadautos.pk visit kar ke aap is BYD Atto 2 ki koi bhi accessory buy kar sakte hain. |
 | 1:33–1:37 | Hum PPF bhi kar sakte hain, **UV film (?)** bhi, is ke interior ki bhi ek hamare paas **kit (?)** hai, |
 | 1:37–1:44 | key cover, aur bhi bohat saari… is ka, car ka oopar wala jo poora cover hota hai, woh bhi hamare paas, microfiber material mein, |

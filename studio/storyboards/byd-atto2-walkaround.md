@@ -72,7 +72,7 @@
 
 | Time | Picture | Caption | Extra |
 |---|---|---|---|
-| 0:52–0:57 | You to camera (raw 1:20–1:25) | "visit karein / Model Town ya / **Nau Shehar (?)** branch" | **Zoom #3** (4%) |
+| 0:52–0:57 | You to camera (raw 1:20–1:25) | "visit karein / Model Town ya / **Nawanshehr** branch" | **Zoom #3** (4%) |
 | 0:57–1:02 | You to camera (raw 1:25–1:32) | "ya **asadautos.pk** pe / koi bhi accessory" | Lime text tag rises **straight up** under the caption: **asadautos.pk** |
 
 ## Scene 7: QuikSlide car cover + key cover, 1:02–1:08
@@ -87,7 +87,7 @@
 | | |
 |---|---|
 | **Picture** | You: *"To aaj visit karein Asad Autos. Shukriya."* (raw 1:47–1:49), then a straight cut to **real footage of the "Asad Autos" sign** (B-roll IMG_7553) for 2s |
-| **End text (fade in over the sign)** | **@asadautos.co.pk · asadautos.pk** · Model Town · Nau Shehar (?) |
+| **End text (fade in over the sign)** | **@asadautos.co.pk · asadautos.pk** · Model Town · Nawanshehr |
 | **SFX** | Music swells softly and ends. No "subscribe" bells. |
 
 ---
@@ -116,7 +116,7 @@ Hook → intro → mud flaps → trunk mat → floor mats (B-roll only) → CTA 
 
 ## Questions before "go"
 1. **Hook:** Option A ("Naye Atto 2 pe yeh kya ho gaya?") or Option B ("BYD Atto 2 lene wale, yeh dekh lein")? Or your own line.
-2. **Second branch name:** is it **"Nau Shehar"**? It wasn't clear in the audio.
+2. ~~Second branch name~~: confirmed **Nawanshehr**.
 3. **QuikSlide:** you mention a QuikSlide microfiber **car body cover**. Right product name? Should it get its own chip on screen?
 4. **Music:** (a) I add a soft original background track, or (b) no music, and you add a trending Instagram sound when posting
    (better for reach)?
