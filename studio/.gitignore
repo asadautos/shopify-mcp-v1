@@ -9,3 +9,4 @@ renders/
 *.wav
 references/incoming/
 work/
+__pycache__/
