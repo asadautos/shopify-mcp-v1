@@ -15,7 +15,14 @@ WORK = os.path.join(ROOT, "work/byd_v2")
 FONTS = os.path.join(ROOT, "brand/fonts")
 OUT = os.path.join(ROOT, "renders/asadautos_byd_atto2_reel_v2.mp4")
 FPS = 30
-W, H = 1080, 1920
+W, H = 1080, 1920          # design size: captions/graphics are laid out on this grid
+UHD = "--4k60" in sys.argv  # 2160x3840 @ 60 fps delivery
+VW, VH = (2160, 3840) if UHD else (W, H)
+OUT_FPS = 60 if UHD else FPS
+VOICE_GAIN = 1.4           # client: voice +40%
+if UHD:
+    WORK = os.path.join(ROOT, "work/byd_v2_4k")
+    OUT = OUT.replace(".mp4", "_4k60.mp4")
 SR = 48000
 PREVIEW = "--preview" in sys.argv
 if PREVIEW:
@@ -184,9 +191,9 @@ with open(concat_list, "w") as cl:
         if p["z0"] != 1 or p["z1"] != 1:
             # smooth push-in on the 4K source, centred slightly above middle (keeps face in frame)
             zexpr = f"{p['z0']}+({p['z1']}-{p['z0']})*on/{max(n-1,1)}"
-            geo = (f"zoompan=z='{zexpr}':x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':d=1:s={W}x{H}:fps={FPS}")
+            geo = (f"zoompan=z='{zexpr}':x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':d=1:s={VW}x{VH}:fps={FPS}")
         else:
-            geo = f"scale={W}:{H}:flags=lanczos"
+            geo = f"scale={VW}:{VH}:flags=lanczos"
         vf = f"{TONEMAP},{GRADE},{geo},setsar=1,format=yuv420p"
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{p['src_in']:.4f}", "-i", os.path.join(RAW, p["src"]),
                "-an", "-vf", vf, "-frames:v", str(n), "-r", str(FPS),
@@ -330,9 +337,22 @@ env = np.abs(vc)
 k = int(0.15 * SR)
 env = np.convolve(env, np.ones(k) / k, mode="same")
 duck = 1 - 0.45 * np.clip(env / 0.05, 0, 1)
-mix = vc + music * duck + sfx
+mix = vc * VOICE_GAIN + music * duck + sfx
+from scipy.io import wavfile
+mix_f = os.path.join(WORK, "mix_float.wav")
+wavfile.write(mix_f, SR, mix.astype(np.float32))
 mix_path = os.path.join(WORK, "mix.wav")
-write_wav(mix_path, mix)
+# brick-wall limiter at -1 dBFS so the louder voice never clips
+run(["ffmpeg", "-y", "-loglevel", "error", "-i", mix_f, "-af", "alimiter=limit=0.891:attack=5:release=60:level=false",
+     "-c:a", "pcm_s16le", mix_path])
+# stems for outside enhancement, all on the reel's timeline (start at 0:00, same length as the video)
+STEMS = os.path.join(ROOT, "renders/byd_v2_stems")
+os.makedirs(STEMS, exist_ok=True)
+wavfile.write(os.path.join(STEMS, "voice_raw_unprocessed.wav"), SR, np.pad(voice, (0, max(0, N - len(voice))))[:N].astype(np.float32))
+wavfile.write(mix_f.replace("mix_float", "voice_float"), SR, (vc * VOICE_GAIN).astype(np.float32))
+run(["ffmpeg", "-y", "-loglevel", "error", "-i", mix_f.replace("mix_float", "voice_float"), "-af",
+     "alimiter=limit=0.891:attack=5:release=60:level=false", "-c:a", "pcm_s24le", os.path.join(STEMS, "voice_cleaned_plus40.wav")])
+wavfile.write(os.path.join(STEMS, "music_and_sfx.wav"), SR, (music * duck + sfx).astype(np.float32))
 music_only = os.path.join(WORK, "music_bed.wav")
 write_wav(music_only, music / 0.14 * 0.5)
 
@@ -416,9 +436,9 @@ open(ass_path, "w").write(header + "\n".join(lines) + "\n")
 
 # ---------- 6. final render ----------
 run(["ffmpeg", "-y", "-loglevel", "error", "-i", video_cat, "-i", mix_path,
-     "-vf", f"ass={ass_path}:fontsdir={FONTS}",
-     "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast" if PREVIEW else "slow", "-crf", "18",
-     "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-r", str(FPS),
+     "-vf", (f"fps={OUT_FPS}," if OUT_FPS != FPS else "") + f"ass={ass_path}:fontsdir={FONTS}",
+     "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast" if PREVIEW else ("medium" if UHD else "slow"), "-crf", "18",
+     "-profile:v", "high", "-level", "5.2" if UHD else "4.2", "-pix_fmt", "yuv420p", "-r", str(OUT_FPS),
      "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
      "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-movflags", "+faststart", "-shortest", OUT])
 
